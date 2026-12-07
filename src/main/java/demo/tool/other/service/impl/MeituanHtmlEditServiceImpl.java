@@ -176,7 +176,7 @@ public class MeituanHtmlEditServiceImpl extends CommonService implements Meituan
 
 		foodLine1.appendElement("div").addClass("foodName_Es9jW_").text(name);
 
-//		foodLine1.appendElement("div").addClass("foodYen2_A6PSZn").text("¥");
+		foodLine1.appendElement("div").addClass("foodYen2_A6PSZn").text("¥");
 
 		foodLine1.appendElement("div").addClass("foodPrice_qTQKCd").text(price);
 

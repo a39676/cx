@@ -40,6 +40,7 @@ import finance.cryptoCoin.pojo.bo.CryptoCoinBigMoveSummaryDataBO;
 import net.sf.json.JSONObject;
 import telegram.pojo.constant.TelegramStaticChatID;
 import telegram.pojo.type.TelegramBotType;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class CryptoCoinDataComplexServiceImpl extends CryptoCoinCommonService implements CryptoCoinDataComplexService {
@@ -69,7 +70,7 @@ public class CryptoCoinDataComplexServiceImpl extends CryptoCoinCommonService im
 			return;
 		}
 		try {
-			po.setEventTime(localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(bo.getBigMoveTimeStr()));
+			po.setEventTime(LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(bo.getBigMoveTimeStr()));
 		} catch (Exception e) {
 			return;
 		}
@@ -188,8 +189,8 @@ public class CryptoCoinDataComplexServiceImpl extends CryptoCoinCommonService im
 		}
 
 		if (summaryMap.isEmpty()) {
-			r.setMessage("Can NOT find any big move data between: " + localDateTimeHandler.dateToStr(startTime) + " - "
-					+ localDateTimeHandler.dateToStr(endTime));
+			r.setMessage("Can NOT find any big move data between: " + LocalDateTimeHandler.dateToStr(startTime) + " - "
+					+ LocalDateTimeHandler.dateToStr(endTime));
 			r.setDataList(summaryList);
 			r.setIsSuccess();
 			return r;
@@ -366,7 +367,7 @@ public class CryptoCoinDataComplexServiceImpl extends CryptoCoinCommonService im
 			tmpTime = now.minusHours(i);
 			tmpBO = new CryptoCoinBigMoveDailySummaryBO();
 			tmpBO.setStartTime(tmpTime);
-			tmpBO.setStartTimeStr(localDateTimeHandler.dateToStr(tmpBO.getStartTime(), "MM-dd HH:mm"));
+			tmpBO.setStartTimeStr(LocalDateTimeHandler.dateToStr(tmpBO.getStartTime(), "MM-dd HH:mm"));
 			countingMap.put(i, tmpBO);
 		}
 
@@ -381,7 +382,7 @@ public class CryptoCoinDataComplexServiceImpl extends CryptoCoinCommonService im
 			} else {
 				tmpBO = new CryptoCoinBigMoveDailySummaryBO();
 				tmpBO.setStartTime(now.minusHours(hourGap));
-				tmpBO.setStartTimeStr(localDateTimeHandler.dateToStr(tmpBO.getStartTime(), "MM-dd HH:mm"));
+				tmpBO.setStartTimeStr(LocalDateTimeHandler.dateToStr(tmpBO.getStartTime(), "MM-dd HH:mm"));
 			}
 			tmpBO.setTotal(tmpBO.getTotal() + 1);
 			if (optionService.getBinanceMainList().contains(data.getSymbol())) {
@@ -423,7 +424,7 @@ public class CryptoCoinDataComplexServiceImpl extends CryptoCoinCommonService im
 		for (; tmpTime.isAfter(startTime);) {
 			tmpBO = new CryptoCoinBigMoveSummaryBySymbolBO();
 			tmpBO.setStartTime(tmpTime);
-			tmpBO.setStartTimeStr(localDateTimeHandler.dateToStr(tmpBO.getStartTime(), "MM-dd HH:mm"));
+			tmpBO.setStartTimeStr(LocalDateTimeHandler.dateToStr(tmpBO.getStartTime(), "MM-dd HH:mm"));
 			countingMap.put(hourGap, tmpBO);
 			hourGap++;
 			tmpTime = now.minusHours(hourGap);

@@ -31,6 +31,7 @@ import demo.tool.bbtOrder.hsbc.service.HsbcService;
 import net.sf.json.JSONObject;
 import tool.pojo.type.InternationalityType;
 import toolPack.complexTool.ChinaMainLandIdNumGenerator;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.ioHandle.FileUtilCustom;
 import toolPack.stringHandle.RandomChineseNameGenerator;
 
@@ -109,8 +110,8 @@ public class HsbcServiceImpl extends AutomationTestCommonService implements Hsbc
 	private HsbcWechatPreregistReportVO buildReportVO(TestEvent po) {
 		HsbcWechatPreregistReportVO vo = new HsbcWechatPreregistReportVO();
 		vo.setIsPass(po.getIsPass());
-		vo.setStartTimeStr(localDateTimeHandler.dateToStr(po.getStartTime()));
-		vo.setEndTimeStr(localDateTimeHandler.dateToStr(po.getEndTime()));
+		vo.setStartTimeStr(LocalDateTimeHandler.dateToStr(po.getStartTime()));
+		vo.setEndTimeStr(LocalDateTimeHandler.dateToStr(po.getEndTime()));
 
 		try {
 			String paramStr = ioUtil.getStringFromFile(po.getParameterFilePath());

@@ -46,6 +46,7 @@ import demo.tool.other.service.ValidRegexToolService;
 import demo.tool.textMessageForward.telegram.service.TelegramService;
 import telegram.pojo.constant.TelegramStaticChatID;
 import telegram.pojo.type.TelegramBotType;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.ioHandle.FileUtilCustom;
 
 @Service
@@ -94,7 +95,8 @@ public class ArticleCommentServiceImpl extends ArticleCommonService implements A
 			return result;
 		}
 		String articleCommentStorePrefixPath = articleCommentOptionService.getArticleCommentStorePrefixPath();
-		if (StringUtils.isBlank(articleCommentStorePrefixPath) || articleCommentOptionService.getMaxArticleCommentLength() <= 0) {
+		if (StringUtils.isBlank(articleCommentStorePrefixPath)
+				|| articleCommentOptionService.getMaxArticleCommentLength() <= 0) {
 			result.setMessage("Service error");
 			return result;
 		}
@@ -256,7 +258,7 @@ public class ArticleCommentServiceImpl extends ArticleCommonService implements A
 			ArticleCommentVO vo = new ArticleCommentVO();
 			vo.setNickName("-");
 			vo.setContent("暂时还没有更多评论");
-			vo.setCreateTimeStr(localDateTimeHandler.dateToStr(LocalDateTime.now()));
+			vo.setCreateTimeStr(LocalDateTimeHandler.dateToStr(LocalDateTime.now()));
 			commentVOList.add(vo);
 			result.setCommentList(commentVOList);
 			return result;
@@ -282,7 +284,7 @@ public class ArticleCommentServiceImpl extends ArticleCommonService implements A
 		vo.setContent(content);
 		vo.setEvaluationCodeAndCount(evaluationStatisticsMap.get(po.getId()).getEvaluationCodeAndCount());
 		vo.setNickName(po.getTmpNickName());
-		vo.setCreateTimeStr(localDateTimeHandler.dateToStr(po.getCreateTime()));
+		vo.setCreateTimeStr(LocalDateTimeHandler.dateToStr(po.getCreateTime()));
 		vo.setPk(systemOptionService.encryptId(po.getId()));
 		vo.setIsPass(po.getIsPass());
 		vo.setIsDelete(po.getIsDelete());

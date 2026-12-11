@@ -14,6 +14,7 @@ import demo.finance.metal.service.PreciousMetalService;
 import finance.precious_metal.pojo.dto.PreciousMetailPriceDTO;
 import finance.precious_metal.pojo.type.MetalType;
 import tool.pojo.type.UtilOfWeightType;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class PreciousMetalServiceImpl extends PreciousMetalCommonService implements PreciousMetalService {
@@ -44,7 +45,7 @@ public class PreciousMetalServiceImpl extends PreciousMetalCommonService impleme
 		tmpPO.setPrice(new BigDecimal(dto.getPrice()));
 		tmpPO.setWeightType(dto.getWeightUtilType());
 		if (StringUtils.isNotBlank(dto.getTransactionDateTime())) {
-			tmpPO.setCreateTime(localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getTransactionDateTime()));
+			tmpPO.setCreateTime(LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getTransactionDateTime()));
 		}
 		if (tmpPO.getCreateTime() == null) {
 			tmpPO.setCreateTime(LocalDateTime.now());

@@ -36,6 +36,7 @@ import demo.tool.wodian.pojo.po.WodianSalesmanInfoExample;
 import demo.tool.wodian.pojo.result.WodianContractListResult;
 import demo.tool.wodian.pojo.vo.WodianContractInfoVO;
 import demo.tool.wodian.service.WodianService;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class WodianServiceImpl extends CommonService implements WodianService {
@@ -80,8 +81,8 @@ public class WodianServiceImpl extends CommonService implements WodianService {
 		WodianContractInfoExample example = new WodianContractInfoExample();
 		Criteria contractCriteria = example.createCriteria();
 		contractCriteria.andVersionEqualTo(defaultVersion);
-		LocalDateTime startTime = localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getStartDateStr());
-		LocalDateTime endTime = localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getEndDateStr());
+		LocalDateTime startTime = LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getStartDateStr());
+		LocalDateTime endTime = LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getEndDateStr());
 		if (startTime != null) {
 			contractCriteria.andContractCreateTimeGreaterThanOrEqualTo(startTime);
 		}
@@ -151,7 +152,7 @@ public class WodianServiceImpl extends CommonService implements WodianService {
 
 			vo.setContractAmount(po.getContractAmount());
 			vo.setContractCreateTime(po.getContractCreateTime());
-			vo.setContractCreateTimeStr(localDateTimeHandler.dateToStr(po.getContractCreateTime()));
+			vo.setContractCreateTimeStr(LocalDateTimeHandler.dateToStr(po.getContractCreateTime()));
 			vo.setGoldCoinForClient(po.getGoldcoinForClient());
 			vo.setGoleCoinForMerchants(po.getGoldcoinForMerchants());
 			vo.setIntegralForClient(po.getIntegralForClient());
@@ -285,7 +286,7 @@ public class WodianServiceImpl extends CommonService implements WodianService {
 		newContractPO.setSalesmanId(dto.getSalesmanId());
 		newContractPO.setContractAmount(dto.getContractAmount());
 		newContractPO.setContractCreateTime(
-				localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getContractCreateTimeStr()));
+				LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getContractCreateTimeStr()));
 		newContractPO.setGoldcoinForClient(dto.getGoldCoinForClient());
 		newContractPO.setGoldcoinForMerchants(dto.getGoleCoinForMerchants());
 		newContractPO.setIntegralForClient(dto.getIntegralForClient());

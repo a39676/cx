@@ -42,6 +42,7 @@ import demo.base.system.pojo.result.HostnameType;
 import demo.toyParts.vcode.pojo.po.Vcode;
 import demo.toyParts.vcode.service.VCodeService;
 import toolPack.dateTimeHandle.DateTimeUtilCommon;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.ioHandle.FileUtilCustom;
 
 @Service
@@ -188,7 +189,7 @@ public class ArticleSummaryServiceImpl extends ArticleCommonService implements A
 			tmpVO.setArticleTitle(summaryBO.getArticleTitle());
 			tmpVO.setFirstLine(lines.get(0));
 			tmpVO.setCreateDateString(sdf.format(summaryBO.getCreateTime()));
-			tmpVO.setCreateDateDescription(localDateTimeHandler.dateToStr(summaryBO.getCreateTime()));
+			tmpVO.setCreateDateDescription(LocalDateTimeHandler.dateToStr(summaryBO.getCreateTime()));
 			tmpVO.setPrivateKey(systemOptionService.encryptId(summaryBO.getArticleId()));
 			tmpVO.setEvaluationMap(
 					articleEvaluationStatisticsMap.get(summaryBO.getArticleId()).getEvaluationCodeAndCount());
@@ -242,9 +243,9 @@ public class ArticleSummaryServiceImpl extends ArticleCommonService implements A
 			}
 			tmpVO.setArticleTitle(summaryBO.getArticleTitle());
 			tmpVO.setCreateDateString(
-					localDateTimeHandler.dateToStr(summaryBO.getCreateTime(), DateTimeUtilCommon.normalDateFormat));
+					LocalDateTimeHandler.dateToStr(summaryBO.getCreateTime(), DateTimeUtilCommon.normalDateFormat));
 			tmpVO.setCreateDateTimeString(
-					localDateTimeHandler.dateToStr(summaryBO.getCreateTime(), DateTimeUtilCommon.normalDateTimeFormat));
+					LocalDateTimeHandler.dateToStr(summaryBO.getCreateTime(), DateTimeUtilCommon.normalDateTimeFormat));
 			try {
 				tmpVO.setPrivateKey(URLEncoder.encode(systemOptionService.encryptId(summaryBO.getArticleId()),
 						StandardCharsets.UTF_8.toString()));

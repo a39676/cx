@@ -68,6 +68,7 @@ import demo.thirdPartyAPI.imgbb.service.ImgbbUploadService;
 import image.pojo.dto.ImageSavingTransDTO;
 import image.pojo.result.ImageSavingResult;
 import net.sf.json.JSONObject;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.httpHandel.HttpUtil;
 import toolPack.ioHandle.FileUtilCustom;
 import wechatSdk.pojo.dto.AiArtGenerateOtherLikeThatDTO;
@@ -1032,11 +1033,11 @@ public class AiArtServiceImpl extends AiArtCommonService implements AiArtService
 		}
 		if (StringUtils.isNotBlank(dto.getCreateTimeStartStr())) {
 			criteria.andCreateTimeGreaterThan(
-					localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getCreateTimeStartStr()));
+					LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getCreateTimeStartStr()));
 		}
 		if (StringUtils.isNotBlank(dto.getCreateTimeEndStr())) {
 			criteria.andCreateTimeLessThan(
-					localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getCreateTimeEndStr()));
+					LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getCreateTimeEndStr()));
 		}
 		if (dto.getIsFromApi() != null) {
 			criteria.andIsFromApiEqualTo(dto.getIsFromApi());
@@ -1300,7 +1301,7 @@ public class AiArtServiceImpl extends AiArtCommonService implements AiArtService
 					FileTime creationTime = (FileTime) Files.getAttribute(Paths.get(file.getAbsolutePath()),
 							"creationTime");
 					Date fileCreateDate = new Date(creationTime.toMillis());
-					LocalDateTime fileCreateTime = localDateTimeHandler.dateToLocalDateTime(fileCreateDate);
+					LocalDateTime fileCreateTime = LocalDateTimeHandler.dateToLocalDateTime(fileCreateDate);
 
 					LocalDateTime now = LocalDateTime.now();
 					LocalDateTime limitDay = now.minusDays(aiArtOptionService.getMaxJobLivingDay());

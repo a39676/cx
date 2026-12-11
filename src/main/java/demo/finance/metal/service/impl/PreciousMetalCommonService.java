@@ -10,6 +10,7 @@ import demo.finance.metal.mapper.MetalPriceMapper;
 import demo.finance.metal.pojo.po.MetalPrice;
 import demo.finance.metal.pojo.po.MetalPriceExample;
 import finance.precious_metal.pojo.type.MetalType;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 public abstract class PreciousMetalCommonService extends FinanceCommonService {
 	
@@ -42,7 +43,7 @@ public abstract class PreciousMetalCommonService extends FinanceCommonService {
 		 * (北京时间) 周一06:60 ~ 周六 03:30
 		 * 冬令时期间 延后半小时
 		 */
-		boolean isUSWinterTime = localDateTimeHandler.isUSWinterTime(washtonNow.toLocalDate());
+		boolean isUSWinterTime = LocalDateTimeHandler.isUSWinterTime(washtonNow.toLocalDate());
 		if(isUSWinterTime) {
 			beiJingDateTime = beiJingDateTime.minusMinutes(30);
 		}

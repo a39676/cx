@@ -24,6 +24,7 @@ import demo.ai.common.service.impl.AiCommonService;
 import demo.ai.manager.pojo.dto.GetAiUserListDTO;
 import demo.ai.manager.pojo.result.GetAiUserListResult;
 import demo.ai.manager.service.AiUserManagerService;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class AiUserManagerServiceImpl extends AiCommonService implements AiUserManagerService {
@@ -88,14 +89,14 @@ public class AiUserManagerServiceImpl extends AiCommonService implements AiUserM
 		if (StringUtils.isNotBlank(dto.getCreateTimeMinStr())) {
 			try {
 				criteria.andCreateTimeGreaterThan(
-						localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getCreateTimeMinStr()));
+						LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getCreateTimeMinStr()));
 			} catch (Exception e) {
 			}
 		}
 		if (StringUtils.isNotBlank(dto.getCreateTimeMaxStr())) {
 			try {
 				criteria.andCreateTimeLessThan(
-						localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getCreateTimeMaxStr()));
+						LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getCreateTimeMaxStr()));
 			} catch (Exception e) {
 			}
 		}
@@ -129,14 +130,14 @@ public class AiUserManagerServiceImpl extends AiCommonService implements AiUserM
 		if (StringUtils.isNotBlank(dto.getLastUpdateTimeMaxStr())) {
 			try {
 				criteria.andLastUpdateLessThanOrEqualTo(
-						localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getLastUpdateTimeMaxStr()));
+						LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getLastUpdateTimeMaxStr()));
 			} catch (Exception e) {
 			}
 		}
 		if (StringUtils.isNotBlank(dto.getLastUpdateTimeMinStr())) {
 			try {
 				criteria.andLastUpdateGreaterThanOrEqualTo(
-						localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getLastUpdateTimeMinStr()));
+						LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getLastUpdateTimeMinStr()));
 			} catch (Exception e) {
 			}
 		}
@@ -229,9 +230,9 @@ public class AiUserManagerServiceImpl extends AiCommonService implements AiUserM
 		for (AiChatUserDetail user : userDetailList) {
 			vo = new AiChatUserVO();
 			vo.setBonusAmount(user.getBonusAmount().doubleValue());
-			vo.setCreateTime(localDateTimeHandler.dateToStr(user.getCreateTime()));
+			vo.setCreateTime(LocalDateTimeHandler.dateToStr(user.getCreateTime()));
 			if (user.getLastUpdate() != null) {
-				vo.setLastUpdateTime(localDateTimeHandler.dateToStr(user.getLastUpdate()));
+				vo.setLastUpdateTime(LocalDateTimeHandler.dateToStr(user.getLastUpdate()));
 			}
 			vo.setIsBlock(user.getIsBlock());
 			vo.setIsDelete(user.getIsDelete());

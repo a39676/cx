@@ -37,6 +37,7 @@ import finance.cryptoCoin.binance.spot.pojo.result.CryptoCoinBinanceWalletResult
 import finance.cryptoCoin.common.pojo.dto.CryptoCoinInteractionSingleUserCommonDTO;
 import finance.cryptoCoin.common.pojo.type.CryptoExchangeType;
 import net.sf.json.JSONObject;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.httpHandel.HttpUtil;
 
 @Service
@@ -110,12 +111,12 @@ public class CryptoCoinBinanceSpotTradingServiceImpl extends CryptoCoinCommonSer
 				CryptoCoinBinanceSpotOrderVO vo = new CryptoCoinBinanceSpotOrderVO();
 				CryptoCoinBinanceSpotOrderDTO order = r.getOrderList().get(i);
 				BeanUtils.copyProperties(order, vo);
-				vo.setTimeStr(localDateTimeHandler
-						.dateToStr(localDateTimeHandler.dateToLocalDateTime(new Date(order.getTime()))));
-				vo.setUpdateTimeStr(localDateTimeHandler
-						.dateToStr(localDateTimeHandler.dateToLocalDateTime(new Date(order.getUpdateTime()))));
-				vo.setWorkingTimeStr(localDateTimeHandler
-						.dateToStr(localDateTimeHandler.dateToLocalDateTime(new Date(order.getWorkingTime()))));
+				vo.setTimeStr(LocalDateTimeHandler
+						.dateToStr(LocalDateTimeHandler.dateToLocalDateTime(new Date(order.getTime()))));
+				vo.setUpdateTimeStr(LocalDateTimeHandler
+						.dateToStr(LocalDateTimeHandler.dateToLocalDateTime(new Date(order.getUpdateTime()))));
+				vo.setWorkingTimeStr(LocalDateTimeHandler
+						.dateToStr(LocalDateTimeHandler.dateToLocalDateTime(new Date(order.getWorkingTime()))));
 
 				voList.add(vo);
 			}
@@ -153,12 +154,12 @@ public class CryptoCoinBinanceSpotTradingServiceImpl extends CryptoCoinCommonSer
 				CryptoCoinBinanceSpotOrderVO vo = new CryptoCoinBinanceSpotOrderVO();
 				CryptoCoinBinanceSpotOrderDTO order = r.getOrderList().get(i);
 				BeanUtils.copyProperties(order, vo);
-				vo.setTimeStr(localDateTimeHandler
-						.dateToStr(localDateTimeHandler.dateToLocalDateTime(new Date(order.getTime()))));
-				vo.setUpdateTimeStr(localDateTimeHandler
-						.dateToStr(localDateTimeHandler.dateToLocalDateTime(new Date(order.getUpdateTime()))));
-				vo.setWorkingTimeStr(localDateTimeHandler
-						.dateToStr(localDateTimeHandler.dateToLocalDateTime(new Date(order.getWorkingTime()))));
+				vo.setTimeStr(LocalDateTimeHandler
+						.dateToStr(LocalDateTimeHandler.dateToLocalDateTime(new Date(order.getTime()))));
+				vo.setUpdateTimeStr(LocalDateTimeHandler
+						.dateToStr(LocalDateTimeHandler.dateToLocalDateTime(new Date(order.getUpdateTime()))));
+				vo.setWorkingTimeStr(LocalDateTimeHandler
+						.dateToStr(LocalDateTimeHandler.dateToLocalDateTime(new Date(order.getWorkingTime()))));
 
 				voList.add(vo);
 			}

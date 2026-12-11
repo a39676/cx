@@ -60,6 +60,7 @@ import demo.base.user.pojo.bo.MyUserPrincipal;
 import demo.tool.taobao.pojo.po.TaobaoProductSource;
 import demo.tool.taobao.service.TaobaoProductSourceService;
 import toolPack.dateTimeHandle.DateTimeUtilCommon;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.ioHandle.FileUtilCustom;
 
 @Service
@@ -507,8 +508,8 @@ public class ArticleServiceImpl extends ArticleCommonService implements ArticleS
 
 		LocalDateTime validTime = articleValidService.getById(articleId);
 		
-		vo.setValidTimeStr(localDateTimeHandler.dateToStr(validTime, DateTimeUtilCommon.normalTimeFormat));
-		vo.setValidDateStr(localDateTimeHandler.dateToStr(validTime, DateTimeUtilCommon.normalDateFormat));
+		vo.setValidTimeStr(LocalDateTimeHandler.dateToStr(validTime, DateTimeUtilCommon.normalTimeFormat));
+		vo.setValidDateStr(LocalDateTimeHandler.dateToStr(validTime, DateTimeUtilCommon.normalDateFormat));
 		vo.setValidTime(validTime);
 		
 		return vo;

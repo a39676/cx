@@ -22,6 +22,7 @@ import demo.tool.educate.pojo.type.ExerciseSubjectType;
 import demo.tool.educate.pojo.type.GradeType;
 import demo.tool.educate.pojo.type.MathBaseSymbolType;
 import demo.tool.educate.service.EducateCommonService;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 public abstract class ExerciseMathCommonService extends EducateCommonService {
 
@@ -130,7 +131,7 @@ public abstract class ExerciseMathCommonService extends EducateCommonService {
 			po.setSubjectType(exerciseDTO.getSubjectType().getCode().longValue());
 			po.setUserId(exerciseDTO.getUserId());
 			exerciseHistoryMapper.insertSelective(po);
-			exerciseDTO.setStartTimeStr(localDateTimeHandler.dateToStr(LocalDateTime.now()));
+			exerciseDTO.setStartTimeStr(LocalDateTimeHandler.dateToStr(LocalDateTime.now()));
 		}
 
 		try {
@@ -180,7 +181,7 @@ public abstract class ExerciseMathCommonService extends EducateCommonService {
 			try {
 				resultDTO = buildExerciseFromFile(oldExercise, MathExerciseDTO.class);
 				if (resultDTO != null) {
-					resultDTO.setStartTimeStr(localDateTimeHandler.dateToStr(oldExercise.getCreateTime()));
+					resultDTO.setStartTimeStr(LocalDateTimeHandler.dateToStr(oldExercise.getCreateTime()));
 					return resultDTO;
 				}
 			} catch (Exception e) {

@@ -20,7 +20,6 @@ import net.sf.json.JSONObject;
 import tool.pojo.bo.IpRecordBO;
 import toolPack.dateTimeHandle.DateHandler;
 import toolPack.dateTimeHandle.LocalDateTimeAdapter;
-import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.encryptHandle.EncryptUtil;
 
 public abstract class CommonService {
@@ -29,8 +28,6 @@ public abstract class CommonService {
 
 	@Autowired
 	protected SnowFlake snowFlake;
-	@Autowired
-	protected LocalDateTimeHandler localDateTimeHandler;
 	@Autowired
 	protected DateHandler dateHandler;
 	@Autowired

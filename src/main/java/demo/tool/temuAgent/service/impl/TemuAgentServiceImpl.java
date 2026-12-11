@@ -42,6 +42,7 @@ import demo.tool.temuAgent.pojo.type.TemuAgentProductModelUnitType;
 import demo.tool.temuAgent.pojo.vo.TemuAgentProductModelStatisticsVO;
 import demo.tool.temuAgent.service.TemuAgentService;
 import io.micrometer.core.instrument.util.StringUtils;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class TemuAgentServiceImpl extends CommonService implements TemuAgentService {
@@ -75,7 +76,7 @@ public class TemuAgentServiceImpl extends CommonService implements TemuAgentServ
 			r.setMessage("Product name error");
 			return r;
 		}
-		LocalDateTime releaseDate = localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getReleaseDateStr());
+		LocalDateTime releaseDate = LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getReleaseDateStr());
 		if (releaseDate == null) {
 			r.setMessage("Release date error");
 			return r;
@@ -258,7 +259,7 @@ public class TemuAgentServiceImpl extends CommonService implements TemuAgentServ
 			} else {
 				vo.setUnitTypeName(unitType.getName());
 			}
-			vo.setCreateTimeStr(localDateTimeHandler.dateToStr(vo.getCreateTime()));
+			vo.setCreateTimeStr(LocalDateTimeHandler.dateToStr(vo.getCreateTime()));
 
 			TemuAgentProduct product = productMap.get(productModel.getProductId());
 			if (product == null) {

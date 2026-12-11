@@ -30,6 +30,7 @@ import finance.cryptoCoin.binance.pojo.type.BinanceOrderSideType;
 import finance.cryptoCoin.pojo.dto.CryptoCoinForceOrderNoticeSettingDTO;
 import telegram.pojo.constant.TelegramStaticChatID;
 import telegram.pojo.type.TelegramBotType;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class CryptoCoinForceOrderDataServiceImpl extends CryptoCoinCommonService
@@ -141,7 +142,7 @@ public class CryptoCoinForceOrderDataServiceImpl extends CryptoCoinCommonService
 			r *= 3;
 			vo.setR(r);
 			vo.setAmount(data.getAmount().doubleValue());
-			vo.setEventTime(localDateTimeHandler.dateToStr(data.getEventTime()));
+			vo.setEventTime(LocalDateTimeHandler.dateToStr(data.getEventTime()));
 			vo.setQuantity(data.getQuantity().doubleValue());
 
 			if (BinanceOrderSideType.SELL.getCode() == data.getOrderSide()) {

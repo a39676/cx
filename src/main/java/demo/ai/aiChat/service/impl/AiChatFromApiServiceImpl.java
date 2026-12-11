@@ -22,6 +22,7 @@ import net.sf.json.JSONObject;
 import openAi.pojo.dto.OpenAiChatCompletionErrorResponseErrorDTO;
 import openAi.pojo.dto.OpenAiChatCompletionResponseDTO;
 import toolPack.dateTimeHandle.DateTimeUtilCommon;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.ioHandle.FileUtilCustom;
 
 @Service
@@ -181,7 +182,7 @@ public class AiChatFromApiServiceImpl extends AiCommonService implements AiChatF
 			LocalDateTime now = LocalDateTime.now();
 			String storePrefixPath = aiChatOptionService.getChatFromApiStorePrefixPath();
 			String storePathStr = storePrefixPath + File.separator + aiChatUserId + File.separator
-					+ localDateTimeHandler.dateToStr(now, DateTimeUtilCommon.dateTimeFormatNoSymbol) + File.separator
+					+ LocalDateTimeHandler.dateToStr(now, DateTimeUtilCommon.dateTimeFormatNoSymbol) + File.separator
 					+ snowFlake.getNextId() + ".txt";
 
 			JSONObject inputDTO = JSONObject.fromObject(dto);

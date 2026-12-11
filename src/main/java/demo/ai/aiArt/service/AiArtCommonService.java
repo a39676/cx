@@ -43,6 +43,7 @@ import demo.base.system.service.impl.RedisOriginalConnectService;
 import demo.image.service.ImageService;
 import demo.interaction.wechat.mq.producer.SendAiArtJobCompleteTemplateMessageProducer;
 import net.sf.json.JSONObject;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.ioHandle.FileUtilCustom;
 
 public abstract class AiArtCommonService extends AiCommonService {
@@ -209,7 +210,7 @@ public abstract class AiArtCommonService extends AiCommonService {
 		jobResultVO.setJobPk(jobPk);
 		jobResultVO.setAiUserPk(systemOptionService.encryptId(po.getAiUserId()));
 		jobResultVO.setRunCount(po.getRunCount());
-		jobResultVO.setCreateTimeStr(localDateTimeHandler.dateToStr(po.getCreateTime()));
+		jobResultVO.setCreateTimeStr(LocalDateTimeHandler.dateToStr(po.getCreateTime()));
 		jobResultVO.setIsDelete(po.getIsDelete());
 		jobResultVO.setIsFromApi(po.getIsFromApi());
 

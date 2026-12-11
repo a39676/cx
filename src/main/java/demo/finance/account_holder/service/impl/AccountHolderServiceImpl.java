@@ -16,6 +16,7 @@ import demo.finance.account_holder.mapper.AccountHolderMapper;
 import demo.finance.account_holder.pojo.po.AccountHolder;
 import demo.finance.account_holder.pojo.po.AccountHolderExample;
 import demo.finance.account_holder.service.AccountHolderService;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class AccountHolderServiceImpl extends CommonService implements AccountHolderService {
@@ -55,7 +56,7 @@ public class AccountHolderServiceImpl extends CommonService implements AccountHo
 			DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
 			try {
 				Date birth = dateFormat.parse(request.getParameter("birth"));
-				holder.setBirth(localDateTimeHandler.dateToLocalDateTime(birth).toLocalDate());
+				holder.setBirth(LocalDateTimeHandler.dateToLocalDateTime(birth).toLocalDate());
 			} catch (Exception e) {
 				holder.setBirth(null);
 			}

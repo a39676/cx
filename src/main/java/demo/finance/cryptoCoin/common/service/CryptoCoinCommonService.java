@@ -27,6 +27,7 @@ import finance.cryptoCoin.pojo.constant.CryptoCoinDataConstant;
 import finance.cryptoCoin.pojo.type.CurrencyTypeForCryptoCoin;
 import finance.cryptoCoin.pojo.vo.CryptoCoinCatalogVO;
 import tool.service.TimeBasedOneTimePassword;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 public abstract class CryptoCoinCommonService extends FinanceCommonService {
 
@@ -173,7 +174,7 @@ public abstract class CryptoCoinCommonService extends FinanceCommonService {
 			endTime = LocalDateTime.now().withHour(0).withMinute(0).withSecond(0).withNano(0).plusDays(1);
 			return mergeDayPODataWithCache(poDataList, cacheDataList, startTime, endTime);
 		} else if (TimeUnitType.WEEK.equals(timeUnitType)) {
-			endTime = localDateTimeHandler.findNextDayOfWeek(LocalDateTime.now(), DayOfWeek.SUNDAY).withHour(0)
+			endTime = LocalDateTimeHandler.findNextDayOfWeek(LocalDateTime.now(), DayOfWeek.SUNDAY).withHour(0)
 					.withMinute(0).withSecond(0).withNano(0);
 			return mergeWeekPODataWithCache(poDataList, cacheDataList, startTime, endTime);
 		} else if (TimeUnitType.MONTH.equals(timeUnitType)) {
@@ -372,7 +373,7 @@ public abstract class CryptoCoinCommonService extends FinanceCommonService {
 			List<CryptoCoinPriceCommonDataBO> cacheDataList, LocalDateTime startTime, LocalDateTime endTime) {
 
 		List<CryptoCoinPriceCommonDataBO> resultDataList = new ArrayList<>();
-		LocalDateTime stepStart = localDateTimeHandler.findLastDayOfWeek(startTime,
+		LocalDateTime stepStart = LocalDateTimeHandler.findLastDayOfWeek(startTime,
 				CryptoCoinDataConstant.START_DAY_OF_WEEK);
 		LocalDateTime nextStepTime = stepStart.plusDays(7);
 		boolean poDataExists = false;

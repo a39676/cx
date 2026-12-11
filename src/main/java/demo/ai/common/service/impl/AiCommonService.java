@@ -21,6 +21,7 @@ import demo.tool.other.service.TextFilter;
 import demo.tool.textMessageForward.telegram.service.TelegramService;
 import telegram.pojo.constant.TelegramStaticChatID;
 import telegram.pojo.type.TelegramBotType;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 public abstract class AiCommonService extends ToolCommonService {
 
@@ -66,7 +67,7 @@ public abstract class AiCommonService extends ToolCommonService {
 
 	protected void addRechargeMarkLiveAWeek(Long aiUserId) {
 		redisConnectService.setValByName(AI_SERVCIE_RECHARGE_REDIS_KEY_PREFIX + String.valueOf(aiUserId),
-				localDateTimeHandler.dateToStr(LocalDateTime.now()), 7, TimeUnit.DAYS);
+				LocalDateTimeHandler.dateToStr(LocalDateTime.now()), 7, TimeUnit.DAYS);
 	}
 
 	protected Boolean checkRechargeMarkThisWeek(Long aiUserId) {

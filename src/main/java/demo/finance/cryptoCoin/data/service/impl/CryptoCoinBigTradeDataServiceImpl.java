@@ -28,6 +28,7 @@ import demo.finance.cryptoCoin.data.pojo.vo.CryptoCoinBigTradeSummaryVO;
 import demo.finance.cryptoCoin.data.service.CryptoCoinBigTradeDataService;
 import finance.cryptoCoin.pojo.bo.CryptoCoinBigTradeDataBO;
 import finance.cryptoCoin.pojo.type.CryptoCoinBigMoveDataType;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class CryptoCoinBigTradeDataServiceImpl extends CryptoCoinCommonService
@@ -52,7 +53,7 @@ public class CryptoCoinBigTradeDataServiceImpl extends CryptoCoinCommonService
 		CryptoCoinBigTrade po = new CryptoCoinBigTrade();
 
 		try {
-			po.setEventTime(localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(bo.getBigTradeTimeStr()));
+			po.setEventTime(LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(bo.getBigTradeTimeStr()));
 		} catch (Exception e) {
 			return;
 		}
@@ -134,7 +135,7 @@ public class CryptoCoinBigTradeDataServiceImpl extends CryptoCoinCommonService
 			r *= 3;
 			vo.setR(r);
 			vo.setAmount(data.getAmount().doubleValue());
-			vo.setEventTime(localDateTimeHandler.dateToStr(data.getEventTime()));
+			vo.setEventTime(LocalDateTimeHandler.dateToStr(data.getEventTime()));
 			vo.setQuantity(data.getQuantity().doubleValue());
 			if (data.getIsMaker()) {
 				saleList.add(vo);
@@ -181,7 +182,7 @@ public class CryptoCoinBigTradeDataServiceImpl extends CryptoCoinCommonService
 		LocalDateTime indexTime = now.minusHours(dto.getStart());
 		for (int i = 0; !indexTime.isAfter(endTime); i++) {
 			indexTime = startTime.plusHours(i);
-			timeStringXLine.add(localDateTimeHandler.dateToStr(indexTime, DATE_FORMAT_FOR_INDEX_CHART_IN_HOUR));
+			timeStringXLine.add(LocalDateTimeHandler.dateToStr(indexTime, DATE_FORMAT_FOR_INDEX_CHART_IN_HOUR));
 		}
 
 		v.addObject("xValues", timeStringXLine);

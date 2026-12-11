@@ -22,6 +22,7 @@ import demo.tool.other.pojo.po.VisitCount;
 import demo.tool.other.service.VisitDataService;
 import net.sf.json.JSONObject;
 import tool.pojo.bo.IpRecordBO;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.numericHandel.NumericUtilCustom;
 
 @Service
@@ -73,7 +74,7 @@ public class VisitDataServiceImpl extends CommonService implements VisitDataServ
 			ui.setUserId(baseUtilCustom.getUserId());
 
 			j = JSONObject.fromObject(ui);
-			j.put("createTime", localDateTimeHandler.dateToStr(ui.getCreateTime()));
+			j.put("createTime", LocalDateTimeHandler.dateToStr(ui.getCreateTime()));
 			if (ui.getUserId() == null) {
 				j.put("userId", "null");
 			}
@@ -138,7 +139,7 @@ public class VisitDataServiceImpl extends CommonService implements VisitDataServ
 			ui = new UserIp();
 			String cdStr = j.getString("createTime");
 			Date createDate = dateHandler.stringToDateUnkonwFormat(cdStr);
-			ui.setCreateTime(localDateTimeHandler.dateToLocalDateTime(createDate));
+			ui.setCreateTime(LocalDateTimeHandler.dateToLocalDateTime(createDate));
 			ui.setForwardIp(j.getString("forwardIp"));
 			ui.setIp(j.getString("ip"));
 			ui.setServerName(j.getString("serverName"));

@@ -36,6 +36,7 @@ import demo.base.system.pojo.constant.SystemRedisKey;
 import demo.base.system.service.ExceptionService;
 import net.sf.json.JSONObject;
 import toolPack.dateTimeHandle.DateTimeUtilCommon;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.ioHandle.FileUtilCustom;
 
 @Service
@@ -74,7 +75,7 @@ public class AutomationTestHomepageServiceImpl extends AutomationTestCommonServi
 
 		ModelAndView v = new ModelAndView("ATDemoJSP/atDemoIndex");
 		v.addObject("title", "自动化测试");
-		String dateNow = localDateTimeHandler.dateToStr(LocalDateTime.now(), DateTimeUtilCommon.normalDateFormat);
+		String dateNow = LocalDateTimeHandler.dateToStr(LocalDateTime.now(), DateTimeUtilCommon.normalDateFormat);
 		v.addObject("createEndTime", dateNow);
 		v.addObject("runTimeEndTime", dateNow);
 		if (baseUtilCustom.hasAdminRole()) {
@@ -84,7 +85,7 @@ public class AutomationTestHomepageServiceImpl extends AutomationTestCommonServi
 			}
 			v.addObject("modules", modules);
 		}
-		v.addObject("defaultStartTime", localDateTimeHandler.dateToStr(LocalDateTime.now().withMonth(1).withDayOfMonth(1), DateTimeUtilCommon.normalDateFormat));
+		v.addObject("defaultStartTime", LocalDateTimeHandler.dateToStr(LocalDateTime.now().withMonth(1).withDayOfMonth(1), DateTimeUtilCommon.normalDateFormat));
 
 		return v;
 	}
@@ -175,9 +176,9 @@ public class AutomationTestHomepageServiceImpl extends AutomationTestCommonServi
 		vo.setFlowTypeName(po.getFlowName());
 		vo.setModuleName(TestModuleType.getType(po.getModuleId()).getModuleName());
 
-		vo.setCreateTimeStr(localDateTimeHandler.dateToStr(po.getCreateTime()));
-		vo.setStartTimeStr(localDateTimeHandler.dateToStr(po.getStartTime()));
-		vo.setEndTimeStr(localDateTimeHandler.dateToStr(po.getEndTime()));
+		vo.setCreateTimeStr(LocalDateTimeHandler.dateToStr(po.getCreateTime()));
+		vo.setStartTimeStr(LocalDateTimeHandler.dateToStr(po.getStartTime()));
+		vo.setEndTimeStr(LocalDateTimeHandler.dateToStr(po.getEndTime()));
 		return vo;
 	}
 

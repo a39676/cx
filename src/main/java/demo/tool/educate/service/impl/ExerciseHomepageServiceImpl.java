@@ -25,6 +25,7 @@ import demo.tool.educate.pojo.type.GradeType;
 import demo.tool.educate.pojo.type.MatchGradeType;
 import demo.tool.educate.service.EducateCommonService;
 import demo.tool.educate.service.ExerciseHomepageService;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class ExerciseHomepageServiceImpl extends EducateCommonService implements ExerciseHomepageService {
@@ -110,9 +111,9 @@ public class ExerciseHomepageServiceImpl extends EducateCommonService implements
 	private EducateHomepageNewDataSubDTO buildEducateHomepageNewDataSubDTO(StudentExerciseHistory po) {
 		EducateHomepageNewDataSubDTO dto = new EducateHomepageNewDataSubDTO();
 		dto.setScore(po.getScore());
-		dto.setStartTimeStr(localDateTimeHandler.dateToStr(po.getCreateTime()));
+		dto.setStartTimeStr(LocalDateTimeHandler.dateToStr(po.getCreateTime()));
 		if (po.getCompeletionTime() != null) {
-			dto.setEndTimeStr(localDateTimeHandler.dateToStr(po.getCompeletionTime()));
+			dto.setEndTimeStr(LocalDateTimeHandler.dateToStr(po.getCompeletionTime()));
 			Long minutes = ChronoUnit.MINUTES.between(po.getCreateTime(), po.getCompeletionTime());
 			dto.setTimeConsumInMinute(minutes);
 		}

@@ -38,6 +38,7 @@ import openAi.pojo.dto.OpenAiChatCompletionResponseDTO;
 import openAi.pojo.result.OpenAiChatCompletionSendMessageResult;
 import openAi.pojo.type.OpenAiChatCompletionFinishType;
 import openAi.pojo.type.OpenAiChatCompletionMessageRoleType;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.ioHandle.FileUtilCustom;
 
 @Service
@@ -364,7 +365,7 @@ public class AiChatServiceImpl extends AiCommonService implements AiChatService 
 		msgDTO.setContent(msg);
 		msgDTO.setRole(roleType.getName());
 		JSONObject newMsgJson = JSONObject.fromObject(msgDTO);
-		newMsgJson.put("createTime", localDateTimeHandler.dateToStr(LocalDateTime.now()));
+		newMsgJson.put("createTime", LocalDateTimeHandler.dateToStr(LocalDateTime.now()));
 		Integer chatHistorySaveCountingLimit = aiChatOptionService.getChatHistorySaveCountingLimit();
 
 		if (!targetFile.exists()) {

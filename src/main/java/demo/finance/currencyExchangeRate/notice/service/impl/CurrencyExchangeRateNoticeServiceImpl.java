@@ -32,6 +32,7 @@ import demo.tool.textMessageForward.telegram.pojo.vo.TelegramChatIdVO;
 import demo.tool.textMessageForward.telegram.service.TelegramService;
 import finance.currencyExchangeRate.pojo.result.FilterDataResult;
 import telegram.pojo.type.TelegramBotType;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class CurrencyExchangeRateNoticeServiceImpl extends FinanceCommonService
@@ -99,7 +100,7 @@ public class CurrencyExchangeRateNoticeServiceImpl extends FinanceCommonService
 		newPO.setValidTime(checkResult.getValidTime());
 		newPO.setCreateTime(LocalDateTime.now());
 		try {
-			newPO.setNextNoticeTime(localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getStartNoticeTime()));
+			newPO.setNextNoticeTime(LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getStartNoticeTime()));
 		} catch (Exception e) {
 		}
 		int count = noticeMapper.insertSelective(newPO);
@@ -178,7 +179,7 @@ public class CurrencyExchangeRateNoticeServiceImpl extends FinanceCommonService
 				r.failWithMessage("please select a valid date");
 				return r;
 			}
-			validDate = localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getValidTime());
+			validDate = LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getValidTime());
 			/*
 			 * FIXME 输入框未有精确到时分秒的, 权宜之计
 			 */

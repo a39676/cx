@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 import demo.base.system.service.impl.RedisOriginalConnectService;
 import demo.common.service.CommonService;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Component
 public class BbtDynamicKey extends CommonService {
@@ -32,7 +33,7 @@ public class BbtDynamicKey extends CommonService {
 		if (time == null) {
 			time = LocalDateTime.now().plusSeconds(KEY_TOLERANCE_SECONDS);
 		}
-		String nowStr = localDateTimeHandler.dateToStr(time);
+		String nowStr = LocalDateTimeHandler.dateToStr(time);
 		String keyStr = KEY_FORMAT + nowStr;
 		String keyEncode = passwordEncoder.encode(SALT, keyStr);
 		redisOriginalConnectService.setValByName(keyStr, keyEncode, KEY_TOLERANCE_SECONDS * 2 + 1, TimeUnit.SECONDS);
@@ -46,7 +47,7 @@ public class BbtDynamicKey extends CommonService {
 		}
 
 		LocalDateTime now = LocalDateTime.now();
-		String nowStr = localDateTimeHandler.dateToStr(now);
+		String nowStr = LocalDateTimeHandler.dateToStr(now);
 		String keyStr = KEY_FORMAT + nowStr;
 		String keyInRedis = redisOriginalConnectService.getValByName(keyStr);
 
@@ -56,7 +57,7 @@ public class BbtDynamicKey extends CommonService {
 
 		List<String> redisKeys = new ArrayList<>();
 		for (int i = -3; i <= 3; i++) {
-			nowStr = localDateTimeHandler.dateToStr(now.plusSeconds(i));
+			nowStr = LocalDateTimeHandler.dateToStr(now.plusSeconds(i));
 			keyStr = KEY_FORMAT + nowStr;
 			redisKeys.add(keyStr);
 		}

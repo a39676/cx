@@ -14,6 +14,7 @@ import demo.interaction.wechatPay.mapper.WechatPayJsApiTicketMapper;
 import demo.interaction.wechatPay.pojo.po.WechatPayJsApiHistory;
 import demo.interaction.wechatPay.pojo.po.WechatPayJsApiTicket;
 import demo.interaction.wechatPay.service.WechatPayService;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import wechatPayApi.jsApi.pojo.dto.WechatPayJsApiFeedbackDTO;
 import wechatPayApi.jsApi.pojo.dto.WechatPayJsApiFeedbackDecryptDTO;
 import wechatPaySdk.jsApi.pojo.dto.SaveJsApiTicketDTO;
@@ -119,7 +120,7 @@ public class WechatPayServiceImpl extends WechatCommonService implements WechatP
 
 		r.setIsSuccess();
 		r.setJsApiTicket(po.getTicket());
-		r.setTicketCreateTimeStr(localDateTimeHandler.dateToStr(po.getCreateTime()));
+		r.setTicketCreateTimeStr(LocalDateTimeHandler.dateToStr(po.getCreateTime()));
 		encryptedResult = encryptDTO(r);
 		return encryptedResult;
 	}

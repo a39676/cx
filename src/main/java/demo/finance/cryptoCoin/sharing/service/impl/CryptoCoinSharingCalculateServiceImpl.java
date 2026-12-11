@@ -59,6 +59,7 @@ import demo.finance.cryptoCoin.sharing.pojo.vo.CryptoCoinShareVO;
 import demo.finance.cryptoCoin.sharing.service.CryptoCoinSharingCalculateService;
 import net.sf.json.JSONObject;
 import toolPack.dateTimeHandle.DateTimeUtilCommon;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.ioHandle.FileUtilCustom;
 
 @Service
@@ -99,7 +100,7 @@ public class CryptoCoinSharingCalculateServiceImpl extends CryptoCoinCommonServi
 		}
 		LocalDate markDate = null;
 		try {
-			markDate = localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getMarkDateStr()).toLocalDate();
+			markDate = LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getMarkDateStr()).toLocalDate();
 		} catch (Exception e) {
 			return result;
 		}
@@ -110,7 +111,7 @@ public class CryptoCoinSharingCalculateServiceImpl extends CryptoCoinCommonServi
 		}
 
 		result.setMarkDateStr(
-				localDateTimeHandler.dateToStr(markDate.atStartOfDay(), DateTimeUtilCommon.dateFormatNoSymbol));
+				LocalDateTimeHandler.dateToStr(markDate.atStartOfDay(), DateTimeUtilCommon.dateFormatNoSymbol));
 
 		CryptoCoinMiningMachineVO machineVO = machineVoList.get(0);
 		result.setPartingCount(machineVO.getPartingCount());
@@ -482,7 +483,7 @@ public class CryptoCoinSharingCalculateServiceImpl extends CryptoCoinCommonServi
 
 		if (StringUtils.isNotBlank(dto.getStartDateStr())) {
 			try {
-				LocalDateTime startTime = localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getStartDateStr());
+				LocalDateTime startTime = LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getStartDateStr());
 				criteria.andOutputTimeGreaterThanOrEqualTo(startTime);
 			} catch (Exception e) {
 			}
@@ -490,7 +491,7 @@ public class CryptoCoinSharingCalculateServiceImpl extends CryptoCoinCommonServi
 
 		if (StringUtils.isNotBlank(dto.getEndDateStr())) {
 			try {
-				LocalDateTime endTime = localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getEndDateStr());
+				LocalDateTime endTime = LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getEndDateStr());
 				criteria.andOutputTimeLessThanOrEqualTo(endTime);
 			} catch (Exception e) {
 			}
@@ -512,7 +513,7 @@ public class CryptoCoinSharingCalculateServiceImpl extends CryptoCoinCommonServi
 	private CryptoCoinShareVO buildCryptoCoinShareVO(CryptoCoinShare po) {
 		CryptoCoinShareVO vo = new CryptoCoinShareVO();
 		vo.setOutputTime(po.getOutputTime());
-		vo.setOutputTimeStr(localDateTimeHandler.dateToStr(po.getOutputTime(), DateTimeUtilCommon.normalDateFormat));
+		vo.setOutputTimeStr(LocalDateTimeHandler.dateToStr(po.getOutputTime(), DateTimeUtilCommon.normalDateFormat));
 		try {
 			vo.setPk(URLEncoder.encode(systemOptionService.encryptId(po.getId()), StandardCharsets.UTF_8.toString()));
 		} catch (UnsupportedEncodingException e) {

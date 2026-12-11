@@ -19,6 +19,7 @@ import demo.finance.metal.pojo.po.MetalPriceNotice;
 import demo.finance.metal.service.PreciousMetalNoticeService;
 import finance.precious_metal.pojo.type.MetalType;
 import tool.pojo.type.UtilOfWeightType;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class PreciousMetalNoticeServiceImpl extends PreciousMetalCommonService implements PreciousMetalNoticeService {
@@ -145,7 +146,7 @@ public class PreciousMetalNoticeServiceImpl extends PreciousMetalCommonService i
 			return r;
 		}
 
-		LocalDateTime validDate = localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getValidTime());
+		LocalDateTime validDate = LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getValidTime());
 		/*
 		 * FIXME 输入框未有精确到时分秒的, 权宜之计
 		 */

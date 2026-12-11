@@ -14,6 +14,7 @@ import demo.pmemo.pojo.constant.PMemoConstant;
 import demo.pmemo.pojo.constant.PMemoView;
 import demo.pmemo.pojo.dto.SetPMemoDTO;
 import demo.pmemo.service.PMemoService;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class PMemoServiceImpl extends ArticleCommonService implements PMemoService {
@@ -21,7 +22,7 @@ public class PMemoServiceImpl extends ArticleCommonService implements PMemoServi
 	@Override
 	public ModelAndView setMemoPage() {
 		ModelAndView view = new ModelAndView(PMemoView.createPMemo);
-		view.addObject("defaultValidDateTime", localDateTimeHandler.dateToStr(LocalDateTime.now().plusMinutes(5)));
+		view.addObject("defaultValidDateTime", LocalDateTimeHandler.dateToStr(LocalDateTime.now().plusMinutes(5)));
 		return view;
 	}
 	
@@ -50,7 +51,7 @@ public class PMemoServiceImpl extends ArticleCommonService implements PMemoServi
 		
 		Long validSeconds = null;
 		try {
-			LocalDateTime validDateTime = localDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getValidDateStr());
+			LocalDateTime validDateTime = LocalDateTimeHandler.stringToLocalDateTimeUnkonwFormat(dto.getValidDateStr());
 			validSeconds = ChronoUnit.SECONDS.between(LocalDateTime.now(), validDateTime);
 			if(validDateTime.isBefore(LocalDateTime.now())) {
 				throw new Exception();

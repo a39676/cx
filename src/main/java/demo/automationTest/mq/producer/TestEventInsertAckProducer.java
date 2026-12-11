@@ -8,6 +8,7 @@ import autoTest.testEvent.common.pojo.constant.AutomationTestMQConstant;
 import autoTest.testEvent.common.pojo.dto.AutomationTestInsertEventDTO;
 import demo.common.service.CommonService;
 import net.sf.json.JSONObject;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Component
 public class TestEventInsertAckProducer extends CommonService {
@@ -20,7 +21,7 @@ public class TestEventInsertAckProducer extends CommonService {
 			return;
 		}
 		JSONObject json = JSONObject.fromObject(dto);
-		json.put("appointment", localDateTimeHandler.dateToStr(dto.getAppointment()));
+		json.put("appointment", LocalDateTimeHandler.dateToStr(dto.getAppointment()));
 		rabbitTemplate.convertAndSend(AutomationTestMQConstant.TEST_EVENT_INSERT_QUEUE, json.toString());
 	}
 

@@ -11,6 +11,7 @@ import demo.base.user.mapper.UserIpMapper;
 import demo.base.user.pojo.dto.UserIpDeleteDTO;
 import demo.base.user.pojo.po.UserIpExample;
 import demo.base.user.pojo.po.UserIpExample.Criteria;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class AdminServiceImpl extends SystemCommonService implements AdminService {
@@ -29,10 +30,10 @@ public class AdminServiceImpl extends SystemCommonService implements AdminServic
 		UserIpExample example = new UserIpExample();
 		Criteria criteria = example.createCriteria();
 		if(param.getStartDate() != null) {
-			criteria.andCreateTimeGreaterThanOrEqualTo(localDateTimeHandler.dateToLocalDateTime(param.getStartDate()));
+			criteria.andCreateTimeGreaterThanOrEqualTo(LocalDateTimeHandler.dateToLocalDateTime(param.getStartDate()));
 		}
 		if(param.getEndDate() != null) {
-			criteria.andCreateTimeLessThanOrEqualTo((localDateTimeHandler.dateToLocalDateTime(param.getEndDate())));
+			criteria.andCreateTimeLessThanOrEqualTo((LocalDateTimeHandler.dateToLocalDateTime(param.getEndDate())));
 		}
 		if(StringUtils.isNotBlank(param.getUri())) {
 			criteria.andUriEqualTo(param.getUri());

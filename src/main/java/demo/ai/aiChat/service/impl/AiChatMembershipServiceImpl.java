@@ -33,6 +33,7 @@ import demo.ai.aiChat.service.AiUserService;
 import demo.ai.common.service.impl.AiCommonService;
 import net.sf.json.JSONObject;
 import toolPack.dateTimeHandle.DateTimeUtilCommon;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.ioHandle.FileUtilCustom;
 import wechatPayApi.jsApi.pojo.dto.WechatPayJsApiFeedbackDTO;
 import wechatPayApi.jsApi.pojo.dto.WechatPayJsApiFeedbackDecryptDTO;
@@ -105,7 +106,7 @@ public class AiChatMembershipServiceImpl extends AiCommonService implements AiCh
 					}
 				}
 				membershipDetailVO.setChatHistoryCountLimit(membershipDetail.getChatHistoryCountLimit());
-				membershipDetailVO.setExpiredTimeStr(localDateTimeHandler
+				membershipDetailVO.setExpiredTimeStr(LocalDateTimeHandler
 						.dateToStr(membershipDetailVO.getExpiredDatetime(), DateTimeUtilCommon.normalDateFormat));
 				summaryDTO.getMembershipMap().put(membershipDetail.getId(), membershipDetailVO);
 			}

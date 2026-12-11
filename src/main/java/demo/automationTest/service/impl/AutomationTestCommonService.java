@@ -12,6 +12,7 @@ import demo.automationTest.mq.producer.TestEventInsertAckProducer;
 import demo.common.service.HeartBeatService;
 import demo.tool.other.service.VisitDataService;
 import toolPack.dateTimeHandle.DateTimeUtilCommon;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.ioHandle.FileUtilCustom;
 
 public abstract class AutomationTestCommonService extends ArticleCommonService {
@@ -36,7 +37,7 @@ public abstract class AutomationTestCommonService extends ArticleCommonService {
 	
 	protected String getAutomationTestReportSavingFolder() {
 		String path = optionService.getReportStorePrefixPath() + File.separator
-				+ localDateTimeHandler.dateToStr(LocalDateTime.now(), DateTimeUtilCommon.dateFormatNoSymbol);
+				+ LocalDateTimeHandler.dateToStr(LocalDateTime.now(), DateTimeUtilCommon.dateFormatNoSymbol);
 		File folder = new File(path);
 		if (!folder.exists() || !folder.isDirectory()) {
 			if (!folder.mkdirs()) {

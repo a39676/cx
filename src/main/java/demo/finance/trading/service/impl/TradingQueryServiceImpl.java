@@ -25,6 +25,7 @@ import demo.finance.trading.pojo.po.TradingRecorder;
 import demo.finance.trading.pojo.result.TradingQueryResult;
 import demo.finance.trading.pojo.result.TradingQuerySubResult;
 import demo.finance.trading.service.TradingQueryService;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class TradingQueryServiceImpl extends CommonService implements TradingQueryService {
@@ -117,7 +118,7 @@ public class TradingQueryServiceImpl extends CommonService implements TradingQue
 		r.setAccountNumber(account.getAccountNumber());
 		r.setAmount(po.getAmount());
 		r.setBankName(bankMap.get(account.getBankId()).getBankChineseNameShort());
-		r.setTradingDate(localDateTimeHandler.dateToLocalDateTime(po.getTransationDate()));
+		r.setTradingDate(LocalDateTimeHandler.dateToLocalDateTime(po.getTransationDate()));
 		r.setTransationParties(po.getTransationParties());
 		
 		return r;

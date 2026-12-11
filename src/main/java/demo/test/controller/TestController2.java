@@ -25,6 +25,7 @@ import demo.tool.textMessageForward.service.TelegramMeetingMsgForwardService;
 import finance.cryptoCoin.pojo.dto.CryptoCoinDailyDataQueryDTO;
 import finance.cryptoCoin.pojo.type.CryptoCoinDataSourceType;
 import finance.cryptoCoin.pojo.type.CurrencyTypeForCryptoCoin;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Controller
 @RequestMapping(value = { TestUrl.root2 })
@@ -54,8 +55,8 @@ public class TestController2 extends CommonService {
 		dto.setCurrencyName(CurrencyTypeForCryptoCoin.USDT.getName());
 		dto.setDataSourceCode(CryptoCoinDataSourceType.BINANCE.getCode());
 		LocalDateTime now = LocalDateTime.now();
-		Date startTime = localDateTimeHandler.localDateTimeToDate(now.minusDays(200).with(LocalTime.MIN));
-		Date endTime = localDateTimeHandler.localDateTimeToDate(now.with(LocalTime.MAX));
+		Date startTime = LocalDateTimeHandler.localDateTimeToDate(now.minusDays(200).with(LocalTime.MIN));
+		Date endTime = LocalDateTimeHandler.localDateTimeToDate(now.with(LocalTime.MAX));
 
 		dto.setStartTime(startTime.getTime());
 		dto.setEndTime(endTime.getTime());

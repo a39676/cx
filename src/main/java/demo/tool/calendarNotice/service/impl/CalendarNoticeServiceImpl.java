@@ -36,6 +36,7 @@ import demo.tool.calendarNotice.service.CalendarNoticeStrongNoticeService;
 import demo.tool.textMessageForward.telegram.service.TelegramService;
 import telegram.pojo.constant.TelegramStaticChatID;
 import telegram.pojo.type.TelegramBotType;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import toolPack.dateTimeHandle.Lunar;
 
 @Service
@@ -87,7 +88,7 @@ public class CalendarNoticeServiceImpl extends CalendarNoticeCommonService imple
 			addPreNotice(dto, newNoticeId);
 		}
 
-		r.setMessage("Add: " + localDateTimeHandler.dateToStr(po.getNoticeTime()) + ", " + po.getNoticeContent());
+		r.setMessage("Add: " + LocalDateTimeHandler.dateToStr(po.getNoticeTime()) + ", " + po.getNoticeContent());
 		r.setIsSuccess();
 		return r;
 	}
@@ -143,7 +144,7 @@ public class CalendarNoticeServiceImpl extends CalendarNoticeCommonService imple
 			lunarTargetDay.setLunarYear(dto.getLunarNoticeTime().getYear());
 			lunarTargetDay.setLunarMonth(dto.getLunarNoticeTime().getMonthValue());
 			lunarTargetDay.setLunarDay(dto.getLunarNoticeTime().getDayOfMonth());
-			LocalDateTime targetDayTime = localDateTimeHandler.toLocalDateTime(lunarTargetDay);
+			LocalDateTime targetDayTime = LocalDateTimeHandler.toLocalDateTime(lunarTargetDay);
 			LocalTime noticeTime = LocalTime.of(dto.getLunarNoticeTime().getHour(),
 					dto.getLunarNoticeTime().getMinute(), dto.getLunarNoticeTime().getSecond());
 			targetDayTime.withHour(noticeTime.getHour()).withMinute(noticeTime.getMinute())
@@ -159,7 +160,7 @@ public class CalendarNoticeServiceImpl extends CalendarNoticeCommonService imple
 						lunarTargetDay = getNextValidLunarDate(lunarTargetDay, timeUnitType, dto.getRepeatTimeRange());
 					}
 					dto.setNoticeTime(
-							localDateTimeHandler.toLocalDateTime(lunarTargetDay).withHour(noticeTime.getHour())
+							LocalDateTimeHandler.toLocalDateTime(lunarTargetDay).withHour(noticeTime.getHour())
 									.withMinute(noticeTime.getMinute()).withSecond(noticeTime.getSecond()));
 				}
 
@@ -200,9 +201,9 @@ public class CalendarNoticeServiceImpl extends CalendarNoticeCommonService imple
 		}
 
 		if (!lunar.isIsleap()) {
-			LocalDateTime startDate = localDateTimeHandler.toLocalDateTime(lunar);
+			LocalDateTime startDate = LocalDateTimeHandler.toLocalDateTime(lunar);
 			lunar.setIsleap(true);
-			LocalDateTime endDate = localDateTimeHandler.toLocalDateTime(lunar);
+			LocalDateTime endDate = LocalDateTimeHandler.toLocalDateTime(lunar);
 			if (endDate.isAfter(startDate)) {
 				return lunar;
 			}
@@ -225,10 +226,10 @@ public class CalendarNoticeServiceImpl extends CalendarNoticeCommonService imple
 	private Lunar getNextValidLunarDate(Lunar lunar, TimeUnitType timeUnitType, Integer timeRange) {
 		LocalDateTime now = LocalDateTime.now();
 		Lunar nextLunar = getNextLunarDate(lunar, timeUnitType, timeRange);
-		LocalDateTime nextLocalDateTime = localDateTimeHandler.toLocalDateTime(nextLunar);
+		LocalDateTime nextLocalDateTime = LocalDateTimeHandler.toLocalDateTime(nextLunar);
 		while (nextLocalDateTime.isBefore(now)) {
 			nextLunar = getNextLunarDate(lunar, timeUnitType, timeRange);
-			nextLocalDateTime = localDateTimeHandler.toLocalDateTime(nextLunar);
+			nextLocalDateTime = LocalDateTimeHandler.toLocalDateTime(nextLunar);
 		}
 		return nextLunar;
 	}
@@ -351,9 +352,9 @@ public class CalendarNoticeServiceImpl extends CalendarNoticeCommonService imple
 			TimeUnitType timeUnitType = TimeUnitType.getType(po.getRepeatTimeUnit());
 			LocalDateTime nextNoticeTime = null;
 			if (po.getIsLunarCalendar()) {
-				Lunar oldLunarNoticeTime = localDateTimeHandler.toLunar(oldNoticeTime);
+				Lunar oldLunarNoticeTime = LocalDateTimeHandler.toLunar(oldNoticeTime);
 				Lunar nextLunarNoticeTime = getNextLunarDate(oldLunarNoticeTime, timeUnitType, po.getRepeatTimeRange());
-				nextNoticeTime = localDateTimeHandler.toLocalDateTime(nextLunarNoticeTime);
+				nextNoticeTime = LocalDateTimeHandler.toLocalDateTime(nextLunarNoticeTime);
 				nextNoticeTime = nextNoticeTime.withHour(oldNoticeTime.getHour()).withMinute(oldNoticeTime.getMinute())
 						.withSecond(oldNoticeTime.getSecond());
 			} else {
@@ -450,7 +451,7 @@ public class CalendarNoticeServiceImpl extends CalendarNoticeCommonService imple
 
 		r.setIsSuccess();
 		r.setMessage("delete: " + noticePO.getNoticeContent() + ", "
-				+ localDateTimeHandler.dateToStr(noticePO.getNoticeTime()));
+				+ LocalDateTimeHandler.dateToStr(noticePO.getNoticeTime()));
 		return r;
 	}
 
@@ -508,7 +509,7 @@ public class CalendarNoticeServiceImpl extends CalendarNoticeCommonService imple
 			preNoticeMapper.updateByPrimaryKeySelective(preNoticePO);
 		}
 
-		r.setMessage("Edit: " + localDateTimeHandler.dateToStr(po.getNoticeTime()) + ", " + po.getNoticeContent());
+		r.setMessage("Edit: " + LocalDateTimeHandler.dateToStr(po.getNoticeTime()) + ", " + po.getNoticeContent());
 		r.setIsSuccess();
 
 		return r;
@@ -552,7 +553,7 @@ public class CalendarNoticeServiceImpl extends CalendarNoticeCommonService imple
 		vo.setIsLunarCalendar(po.getIsLunarCalendar());
 		vo.setStrongNotice(po.getStrongNotice());
 		vo.setNoticeTime(po.getNoticeTime());
-		vo.setNoticeTimeStr(localDateTimeHandler.dateToStr(po.getNoticeTime()));
+		vo.setNoticeTimeStr(LocalDateTimeHandler.dateToStr(po.getNoticeTime()));
 		vo.setRepeatTimeRange(po.getRepeatTimeRange());
 		vo.setRepeatTimeUnit(po.getRepeatTimeUnit());
 		TimeUnitType timeUnitType = TimeUnitType.getType(po.getRepeatTimeUnit());
@@ -561,7 +562,7 @@ public class CalendarNoticeServiceImpl extends CalendarNoticeCommonService imple
 		}
 		if (po.getValidTime() != null) {
 			vo.setValidTime(po.getValidTime());
-			vo.setValidTimeStr(localDateTimeHandler.dateToStr(po.getValidTime()));
+			vo.setValidTimeStr(LocalDateTimeHandler.dateToStr(po.getValidTime()));
 		}
 
 		CalendarPreNotice preNotice = preNoticeMap.get(po.getId());
@@ -581,7 +582,7 @@ public class CalendarNoticeServiceImpl extends CalendarNoticeCommonService imple
 		vo.setPreNoticeRepeatCount(preNotice.getRepeatCount());
 
 		vo.setPreNoticeTime(preNotice.getNoticeTime());
-		vo.setPreNoticeTimeStr(localDateTimeHandler.dateToStr(preNotice.getNoticeTime()));
+		vo.setPreNoticeTimeStr(LocalDateTimeHandler.dateToStr(preNotice.getNoticeTime()));
 
 		return vo;
 	}
@@ -649,7 +650,7 @@ public class CalendarNoticeServiceImpl extends CalendarNoticeCommonService imple
 		if (noticePO == null) {
 			return v;
 		}
-		v.addObject("noticeContent", ("Pre notice time: " + localDateTimeHandler.dateToStr(preNoticePO.getNoticeTime())
+		v.addObject("noticeContent", ("Pre notice time: " + LocalDateTimeHandler.dateToStr(preNoticePO.getNoticeTime())
 				+ ", " + noticePO.getNoticeContent()));
 
 		return v;

@@ -11,6 +11,7 @@ import auxiliaryCommon.pojo.result.CommonResult;
 import demo.interaction.wechat.mapper.WechatAccessTokenMapper;
 import demo.interaction.wechat.pojo.po.WechatAccessToken;
 import demo.interaction.wechat.service.WechatTokenService;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 import wechatSdk.pojo.dto.WechatSaveAccessTokenDTO;
 import wechatSdk.pojo.result.GetWechatAccessTokenResult;
 
@@ -92,7 +93,7 @@ public class WechatTokenServiceImpl extends WechatCommonService implements Wecha
 
 		r.setIsSuccess();
 		r.setAccessToken(po.getToken());
-		r.setAccessTokenCreateTimeStr(localDateTimeHandler.dateToStr(po.getCreateTime()));
+		r.setAccessTokenCreateTimeStr(LocalDateTimeHandler.dateToStr(po.getCreateTime()));
 		encryptedResult = encryptDTO(r);
 		return encryptedResult;
 

@@ -39,6 +39,7 @@ import demo.base.user.pojo.type.UserPrivateLevelType;
 import demo.base.user.pojo.vo.UsersDetailVO;
 import demo.base.user.service.UsersService;
 import demo.tool.other.service.ValidRegexToolService;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 /**
  * @author Acorn 2017年4月13日
@@ -201,7 +202,7 @@ public class UsersServiceImpl extends SystemCommonService implements UsersServic
 			} else {
 				vo.setGender(GenderType.unknow.getName());
 			}
-			vo.setLastLoginTime(localDateTimeHandler.localDateTimeToDate(po.getLastLoginTime()));
+			vo.setLastLoginTime(LocalDateTimeHandler.localDateTimeToDate(po.getLastLoginTime()));
 			vo.setMobile(po.getMobile());
 			vo.setQq(po.getQq());
 			if (allDetail) {

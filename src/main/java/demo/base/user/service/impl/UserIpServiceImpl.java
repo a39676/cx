@@ -13,6 +13,7 @@ import demo.base.user.pojo.po.UserIpExample;
 import demo.base.user.pojo.vo.UserIpVO;
 import demo.base.user.service.UserIpService;
 import demo.common.service.CommonService;
+import toolPack.dateTimeHandle.LocalDateTimeHandler;
 
 @Service
 public class UserIpServiceImpl extends CommonService implements UserIpService {
@@ -37,7 +38,7 @@ public class UserIpServiceImpl extends CommonService implements UserIpService {
 	
 	private UserIpVO buildUserIpVOFromPO(UserIp po, boolean isAdmin) {
 		UserIpVO v = new UserIpVO();
-		v.setVisitTime(localDateTimeHandler.dateToStr(po.getCreateTime()));
+		v.setVisitTime(LocalDateTimeHandler.dateToStr(po.getCreateTime()));
 		v.setUri(po.getUri());
 		v.setUserId(po.getUserId());
 		v.setIp(po.getIp());
